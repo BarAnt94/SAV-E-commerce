@@ -9,9 +9,14 @@ namespace SAV_E_commerce
         Login log = new Login(@"Data Source= C:\\sqlite\\SQLiteDatabaseBrowserPortable\\SAV_ecommerce.db;Version=3;");
         Database db = new Database(@"Data Source= C:\\sqlite\\SQLiteDatabaseBrowserPortable\\SAV_ecommerce.db;Version=3;");
 
+        private readonly string _connectionString;
+        public static int CurrentUserId { get; set; }
         public LoginForm()
         {
             InitializeComponent();
+            _connectionString = @"Data Source=C:\sqlite\SQLiteDatabaseBrowserPortable\SAV_ecommerce.db;Version=3;";
+            log = new Login(_connectionString);
+
         }
 
         private void Inscription_button_Click(object sender, EventArgs e)
@@ -27,7 +32,8 @@ namespace SAV_E_commerce
         private void Connect_button_Click(object sender, EventArgs e)
         {
             log.AuthenticateUser(username_textBox.Text, password_textBox.Text);
-            Form accueil = new AccueilForm();
+            int userId = log.CurrentUserId;
+            Form accueil = new AccueilForm(_connectionString, userId);
             if (log.IsAuthenticated)
             {
                 accueil.Show();

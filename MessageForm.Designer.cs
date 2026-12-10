@@ -56,8 +56,10 @@
             info_label = new Label();
             Send_button = new Button();
             Panel_Mail = new Panel();
+            sendButton = new Button();
             content_textBox = new TextBox();
             subject_label = new Label();
+            Reset_button = new Button();
             Panel_Command.SuspendLayout();
             Panel_Delivery.SuspendLayout();
             Panel_Refund.SuspendLayout();
@@ -310,15 +312,27 @@
             // 
             // Panel_Mail
             // 
+            Panel_Mail.Controls.Add(Reset_button);
+            Panel_Mail.Controls.Add(sendButton);
             Panel_Mail.Controls.Add(content_textBox);
-            Panel_Mail.Location = new Point(347, 346);
+            Panel_Mail.Location = new Point(292, 380);
             Panel_Mail.Name = "Panel_Mail";
-            Panel_Mail.Size = new Size(895, 456);
+            Panel_Mail.Size = new Size(1018, 488);
             Panel_Mail.TabIndex = 8;
+            // 
+            // sendButton
+            // 
+            sendButton.Location = new Point(882, 432);
+            sendButton.Name = "sendButton";
+            sendButton.Size = new Size(112, 34);
+            sendButton.TabIndex = 1;
+            sendButton.Text = "Envoyer";
+            sendButton.UseVisualStyleBackColor = true;
+            sendButton.Click += sendButton_Click;
             // 
             // content_textBox
             // 
-            content_textBox.Location = new Point(27, 30);
+            content_textBox.Location = new Point(85, 12);
             content_textBox.Multiline = true;
             content_textBox.Name = "content_textBox";
             content_textBox.Size = new Size(838, 413);
@@ -331,6 +345,16 @@
             subject_label.Name = "subject_label";
             subject_label.Size = new Size(0, 25);
             subject_label.TabIndex = 18;
+            // 
+            // Reset_button
+            // 
+            Reset_button.Location = new Point(29, 431);
+            Reset_button.Name = "Reset_button";
+            Reset_button.Size = new Size(112, 34);
+            Reset_button.TabIndex = 2;
+            Reset_button.Text = "Retour";
+            Reset_button.UseVisualStyleBackColor = true;
+            Reset_button.Click += Reset_button_Click;
             // 
             // MessageForm
             // 
@@ -405,5 +429,7 @@
         private Panel Panel_Mail;
         private TextBox content_textBox;
         private Label subject_label;
+        private Button sendButton;
+        private Button Reset_button;
     }
 }
